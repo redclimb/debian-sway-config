@@ -8,7 +8,7 @@ input * {
 	xkb_layout it
 }
 
-bindsym Alt+F4 kill
+bindsym Alt+q kill
 
 ## Volume/Light ##
 bindsym Shift+F1 exec pactl set-sink-mute @DEFAULT_SINK@ toggle

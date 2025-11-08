@@ -72,7 +72,6 @@
           - libavcodec-dev
           - libavformat-dev
           - pipewire
-          - pulseaudio
           - pipewire-pulse
           - pavucontrol
           - pamixer

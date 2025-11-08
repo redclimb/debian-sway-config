@@ -16,7 +16,7 @@ sudo apt install -y sway waybar swaylock swayidle swayimg swaybg  wdisplays wayl
 xdg-desktop-portal-wlr xdg-desktop-portal-dev wlr-randr libwayland-dev libpcre2-dev libjson-c-dev libwlroots-dev
 
 ## Multimedia ##
-sudo apt install -y mpv mpv-mpris pamixer ffmpeg imv ristretto pipewire pulseaudio pipewire-pulse \
+sudo apt install -y mpv mpv-mpris pamixer ffmpeg imv ristretto pipewire pipewire-pulse \
 pavucontrol pamixer wireplumber light
 sudo apt install -y libdrm-amdgpu1 libpng-dev libavutil-dev libavcodec-dev libavformat-dev
 
