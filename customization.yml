@@ -50,31 +50,32 @@
           - yaru-theme-gtk
         state: present
 
-    - name: Download nwg-look
-      ansible.builtin.get_url:
-        url: "https://github.com/nwg-piotr/nwg-look/archive/refs/tags/v0.2.7.zip"
-        dest: "{{ lookup('env','HOME')}}/Git/v0.2.7.zip"
+    - name: Get latest nwg-look release URL
+      ansible.builtin.uri:
+        url: "https://api.github.com/repos/nwg-piotr/nwg-look/releases/latest"
+        body_format: json
+      register: nwg_look_latest_release
 
-    - name: Unzip nwg-look
+    - name: Unarchive nwg-look from URL
       ansible.builtin.unarchive:
-        src: "{{ lookup('env','HOME')}}/Git/v0.2.7.zip"
-        dest: "{{ lookup('env','HOME')}}/Git/"
+        src: "{{ nwg_look_latest_release.json.zipball_url }}"
+        dest: "/tmp/"
         remote_src: yes
+      register: nwg_look_unarchive_result
 
     - name: Build nwg-look
-      ansible.builtin.command: make build chdir={{ lookup('env','HOME')}}/Git/nwg-look-0.2.7/
+      ansible.builtin.command: make build
+      args:
+        chdir: "{{ nwg_look_unarchive_result.dest }}"
 
     - name: Install nwg-look
       become: true
-      ansible.builtin.command: sudo make install chdir={{ lookup('env','HOME')}}/Git/nwg-look-0.2.7/
+      ansible.builtin.command: make install
+      args:
+        chdir: "{{ nwg_look_unarchive_result.dest }}"
 
-    - name: Remove nwg-look directory
+    - name: Remove nwg-look temporary directory
       ansible.builtin.file:
-        path: "{{ lookup('env','HOME')}}/Git/nwg-look-0.2.7/"
-        state: absent
-
-    - name: Remove nwg-look zip
-      ansible.builtin.file:
-        path: "{{ lookup('env','HOME')}}/Git/v0.2.7.zip"
+        path: "{{ nwg_look_unarchive_result.dest }}"
         state: absent
 ...
