@@ -6,8 +6,6 @@
 
 Welcome! This repository provides a set of scripts and Ansible playbooks to automate the installation and configuration of a minimal, easily-adaptable Sway environment on a fresh Debian system. 🚀
 
-![screenshot1](https://github.com/redclimb/debian-sway-config/assets/170079621/d5ad25b4-41ed-4e68-8e7f-30f6d0dcdc28)
-
 ## ✨ Features
 
 *   **⚡️ Automated Setup:** Quickly install Sway and its ecosystem.
@@ -22,6 +20,7 @@ First, clone this repository to your local machine:
 ```bash
 git clone https://github.com/redclimb/debian-sway-config.git
 cd debian-sway-config
+chmod +x *.sh
 ```
 
 ## 🚀 Usage
@@ -60,6 +59,9 @@ ansible-playbook --ask-become-pass -i localhost, -c local local.yml
 ansible-playbook --ask-become-pass -i localhost, -c local customization.yml
 ```
 
-## 🇮🇹 Important Note
+## Important Note
 
 📍 **Please be aware:** These configurations are pre-set for an **Italian keyboard layout and language**. You will need to modify the files in the `config/sway/` directory to match your own locale and keyboard settings.
+
+
+![screenshot1](https://github.com/redclimb/debian-sway-config/assets/170079621/d5ad25b4-41ed-4e68-8e7f-30f6d0dcdc28)
