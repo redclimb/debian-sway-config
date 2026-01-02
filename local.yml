@@ -141,18 +141,6 @@
         args:
           executable: /usr/bin/bash
 
-      - name: Ask user to remove packages
-        pause:
-          prompt: "Add packages you want to remove separated by a comma and a space (i.e.:curl, wget), otherwise press enter"
-        register: packages_remove_list
-
-      - name: Remove packages
-        ansible.builtin.package:
-          name: "{{ item }}"
-          state: absent
-        loop: "{{ packages_remove_list.user_input.split(',')}}"
-        when: packages_remove_list.user_input != ""
-
       - name: Cleaning
         ansible.builtin.package:
           autoremove: yes

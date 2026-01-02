@@ -80,32 +80,6 @@ echo -e "\033[1;35m Installing Superfile FM... \033[0m\n"
 bash -c "$(curl -sLo- https://superfile.netlify.app/install.sh)"
 
 ## Cleaning ##
-echo -e "\033[1;35m Cleaning... \033[0m\n"
-
-pacchetti=()
-
-echo -e "\033[1;35m Add packages you want to remove one per line. When you finished, digit 'end' \033[0m"
-
-while :
-do
-    read pacchetto
-    if [ "$pacchetto" == "end" ]; then
-        break
-    fi
-    pacchetti+=($pacchetto)
-done
-
-for pacchetto in "${pacchetti[@]}"
-do
-    # Check if the package is installed
-    if dpkg --get-selections | grep -q "^$pacchetto[[:space:]]*install$"; then
-        echo -e "\033[0;35m Removing $pacchetto \033[0m"
-        sudo apt remove --purge -y $pacchetto
-    else
-        echo -e "\033[0;35m $pacchetto is not installed \033[0m"
-    fi
-done
-
 sudo apt autoremove && sudo apt autoclean -y
 
 
