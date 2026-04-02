@@ -2,18 +2,27 @@
 
 # Function to display error messages
 error_message() {
-    dialog --backtitle "Error" --msgbox "$1" 8 40
+    if command -v dialog &> /dev/null; then
+        dialog --backtitle "Error" --msgbox "$1" 8 40
+    else
+        echo "Error: $1"
+    fi
 }
 
 # Function to display informational messages
 info_message() {
-    dialog --backtitle "Information" --msgbox "$1" 8 40
+    if command -v dialog &> /dev/null; then
+        dialog --backtitle "Information" --msgbox "$1" 8 40
+    else
+        echo "Info: $1"
+    fi
 }
 
 ## Update cache and install dialog (if not already present) ##
-
-dialog --backtitle "Sway Debian Configuration" --infobox "Ensuring 'dialog' tool is installed..." 5 60
-sudo apt install -y dialog || error_message "Failed to install 'dialog' tool. Exiting."
+if ! command -v dialog &> /dev/null; then
+    echo "Updating apt cache and installing 'dialog'..."
+    sudo apt update && sudo apt install -y dialog || { echo "Failed to install 'dialog'. Exiting."; exit 1; }
+fi
 
 dialog --backtitle "Sway Debian Configuration" --infobox "Updating cache and upgrading system... Please wait." 5 60
 sudo apt update && sudo apt upgrade -y || error_message "Cache update or system upgrade failed!"
