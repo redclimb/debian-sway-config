@@ -14,9 +14,6 @@ info_message() {
 dialog --backtitle "System Customization" --infobox "Updating cache and upgrading system... Please wait." 5 60
 sudo apt update && sudo apt upgrade -y || error_message "Cache update or system upgrade failed!"
 
-dialog --backtitle "System Customization" --infobox "Ensuring 'dialog' tool is installed..." 5 60
-sudo apt install -y dialog || error_message "Failed to install 'dialog' tool. Exiting."
-
 # Initial general confirmation
 dialog --backtitle "System Customization" \
        --yesno "This script will apply personal configurations and install customization tools. Do you want to continue?" 10 60

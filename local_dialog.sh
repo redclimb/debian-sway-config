@@ -15,7 +15,7 @@ dialog --backtitle "Local Debian Configuration" --infobox "Updating cache and up
 sudo apt update && sudo apt upgrade -y || error_message "Cache update or system upgrade failed!"
 
 dialog --backtitle "Local Debian Configuration" --infobox "Ensuring 'dialog' tool is installed..." 5 60
-sudo apt install -y dialog lsb-release || error_message "Failed to install 'dialog' or 'lsb-release' tools. Exiting."
+sudo apt install -y lsb-release || error_message "Failed to install 'lsb-release' tools. Exiting."
 
 # Initial general confirmation
 dialog --backtitle "Local Debian Configuration" \
