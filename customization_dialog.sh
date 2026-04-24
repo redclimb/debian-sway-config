@@ -38,6 +38,8 @@ if [ $response -eq 0 ]; then
     mv "$HOME/.bashrc" "$HOME/.bashrc.orig" 2>/dev/null # Move old .bashrc, suppress error if not exists
     cp files/bashrc.ans "$HOME/.bashrc" || error_message "Failed to copy .bashrc!"
     cp files/fzf_bash.ans "$HOME/.fzf_bash" || error_message "Failed to copy .fzf_bash!"
+    cp files/keybindings.sh "$HOME/.config/sway/" || error_message "Failed to copy keybindings.sh"
+    chmod +x "$HOME/.config/sway/keybindings.sh"
 else
     info_message "Applying configurations skipped."
 fi

@@ -34,6 +34,11 @@
         src: files/fzf_bash.ans
         dest: "{{ lookup('env','HOME')}}/.fzf_bash"
 
+    - name: Copy Keybindings
+      ansible.builtin.copy:
+        src: files/keybindings.sh
+        dest: "{{ lookup('env','HOME')}}/.config/sway/"
+        mode: '0755'
 
 - hosts: all
   become: true

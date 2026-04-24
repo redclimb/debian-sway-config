@@ -57,7 +57,7 @@ rm -f /tmp/dialog_essential_choices.txt
 
 if [[ " ${essential_choices[@]} " =~ "Utilities" ]]; then
     dialog --backtitle "Local Debian Configuration" --infobox "Installing Utilities..." 5 50
-    sudo apt install -y dstat btop firefox-esr fzf nmap vim mousepad atril || error_message "Utilities installation failed!"
+    sudo apt install -y dstat btop firefox-esr fzf figlet nmap vim mousepad atril || error_message "Utilities installation failed!"
 fi
 
 if [[ " ${essential_choices[@]} " =~ "Backup" ]]; then

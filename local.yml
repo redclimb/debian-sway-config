@@ -53,6 +53,7 @@
             - podman-compose
             ## Utilities ##
             - dstat
+            - figlet
             - nmap
             - fzf
             - btop
